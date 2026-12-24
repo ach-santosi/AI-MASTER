@@ -10,7 +10,7 @@ Pengguna cukup melakukan penyiapan satu kali:
 2. Pastikan integrasi GitHub di ChatGPT telah terhubung dan diberi izin ke repository tersebut. Instruksi proyek tidak dapat memberikan akses GitHub dengan sendirinya.
 3. Di aplikasi ChatGPT, buka sidebar kiri **Eksplorasi** → **Proyek**. Buka proyek yang akan digunakan atau buat proyek baru.
 4. Di proyek tersebut, pilih menu titik tiga di pojok kanan atas → **Edit instruksi**.
-5. Buka [CHATGPT-PROJECT-CONNECTOR-PROMPT.md](./CHATGPT-PROJECT-CONNECTOR-PROMPT.md), salin seluruh prompt, ganti satu nilai `OWNER/REPOSITORY` dengan nama repository milik pengguna, lalu tempelkan ke instruksi proyek dan simpan.
+5. Buka [CHATGPT-PROJECT-CONNECTOR-PROMPT.md](./CHATGPT-PROJECT-CONNECTOR-PROMPT.md), salin seluruh prompt, lalu tempelkan ke instruksi proyek dan simpan. Prompt akan mencari repository AIMF secara otomatis di antara repository yang terhubung.
 6. Mulai percakapan biasa di dalam proyek tersebut. Pada awal penggunaan, minta ChatGPT melakukan pemeriksaan koneksi dan membaca indeks AIMF. Setelah pemeriksaan awal berhasil, pengguna dapat melanjutkan pekerjaan melalui percakapan biasa.
 
 > **Catatan penting:** langkah koneksi dan izin GitHub adalah prasyarat satu kali. Prompt bukan kredensial, bukan konektor, dan tidak dapat melewati izin aplikasi. Jika integrasi atau izin tidak tersedia, ChatGPT harus menyatakan bahwa repository belum dapat diakses dan tidak boleh mengaku telah membaca atau menyimpan data.
