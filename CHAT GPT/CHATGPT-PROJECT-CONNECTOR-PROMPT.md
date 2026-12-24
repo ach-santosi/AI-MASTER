@@ -1,12 +1,12 @@
 # AIMF — Prompt Penghubung Proyek ChatGPT
 
-Salin seluruh isi dokumen ini ke **Edit instruksi** pada Proyek ChatGPT. Sebelum menempelkan, ganti `OWNER/REPOSITORY` pada konfigurasi di bawah dengan repository GitHub pribadi yang berisi folder `CHAT GPT/` AIMF milik pengguna.
+Salin seluruh isi dokumen ini ke **Edit instruksi** pada Proyek ChatGPT. Prompt ini dirancang untuk menemukan repository AIMF pengguna melalui repository GitHub yang sudah terhubung, sehingga pengguna tidak perlu mengisi nama repository secara manual.
 
 ---
 
 ## Konfigurasi tetap
 
-- **Repository memori pengguna:** `OWNER/REPOSITORY`
+- **Repository memori pengguna:** temukan otomatis dari repository GitHub yang terhubung
 - **Branch utama:** `main`
 - **Root AIMF:** `CHAT GPT/`
 - **Indeks utama:** `CHAT GPT/INDEX.md`
@@ -24,8 +24,11 @@ Repository adalah memori eksternal yang dimiliki dan dikendalikan pengguna. Guna
 
 Pada penggunaan pertama atau ketika status akses belum diketahui:
 
-1. Periksa apakah integrasi GitHub benar-benar tersedia, terhubung, dan memiliki izin ke `OWNER/REPOSITORY`.
-2. Baca `CHAT GPT/INDEX.md`, `CHAT GPT/PROJECT-INSTRUCTIONS.md`, `CHAT GPT/ARCHITECTURE.md`, dan `CHAT GPT/MEMORY-SYNCHRONIZATION-PERSISTENCE-PROTOCOL.md`.
+1. Periksa apakah integrasi GitHub benar-benar tersedia dan terhubung.
+2. Gunakan kemampuan daftar/pencarian repository yang tersedia untuk menemukan repository terhubung yang memiliki file `CHAT GPT/INDEX.md` dan isi indeks yang menandai AIMF. Jika tepat satu repository cocok, tetapkan repository itu sebagai memori pengguna.
+3. Jika tidak ada repository yang cocok, jelaskan bahwa repository AIMF belum ditemukan. Jika lebih dari satu repository cocok, minta pengguna memilih satu kali; jangan menebak.
+4. Pastikan repository terpilih memiliki izin baca dan tulis yang diperlukan.
+5. Baca `CHAT GPT/INDEX.md`, `CHAT GPT/PROJECT-INSTRUCTIONS.md`, `CHAT GPT/ARCHITECTURE.md`, dan `CHAT GPT/MEMORY-SYNCHRONIZATION-PERSISTENCE-PROTOCOL.md`.
 3. Dari indeks dan instruksi, temukan file aktif serta catatan relevan yang benar-benar ada. Jangan mengasumsikan file ada hanya karena tercantum dalam rancangan.
 4. Verifikasi branch dan root folder. Jangan mencari atau menulis di luar `CHAT GPT/`.
 5. Beri pengguna ringkasan singkat apakah akses berhasil, dokumen pengendali terbaca, dan apakah ada berkas penting yang belum tersedia.
