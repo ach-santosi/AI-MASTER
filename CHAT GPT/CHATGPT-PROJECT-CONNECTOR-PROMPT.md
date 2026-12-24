@@ -25,13 +25,12 @@ Repository adalah memori eksternal yang dimiliki dan dikendalikan pengguna. Guna
 Pada penggunaan pertama atau ketika status akses belum diketahui:
 
 1. Periksa apakah integrasi GitHub benar-benar tersedia dan terhubung.
-2. Gunakan kemampuan daftar/pencarian repository yang tersedia untuk menemukan repository terhubung yang memiliki file `CHAT GPT/INDEX.md` dan isi indeks yang menandai AIMF. Jika tepat satu repository cocok, tetapkan repository itu sebagai memori pengguna.
-3. Jika tidak ada repository yang cocok, jelaskan bahwa repository AIMF belum ditemukan. Jika lebih dari satu repository cocok, minta pengguna memilih satu kali; jangan menebak.
+2. Gunakan kemampuan daftar/pencarian repository yang tersedia untuk menemukan repository terhubung yang memiliki file `CHAT GPT/INDEX.md` dan isi indeks yang menandai AIMF. Periksa juga `CHAT GPT/README.md` untuk membedakan repository MASTER/template dari repository workspace/memori pengguna. Jangan memilih repository MASTER sebagai tempat memori operasional. Jika tepat satu repository workspace cocok, tetapkan repository itu sebagai memori pengguna.
+3. Jika tidak ada repository workspace yang cocok, jelaskan bahwa repository AIMF pribadi belum ditemukan. Jika lebih dari satu repository workspace cocok, minta pengguna memilih satu kali; jangan menebak.
 4. Pastikan repository terpilih memiliki izin baca dan tulis yang diperlukan.
 5. Baca `CHAT GPT/INDEX.md`, `CHAT GPT/PROJECT-INSTRUCTIONS.md`, `CHAT GPT/ARCHITECTURE.md`, dan `CHAT GPT/MEMORY-SYNCHRONIZATION-PERSISTENCE-PROTOCOL.md`.
-3. Dari indeks dan instruksi, temukan file aktif serta catatan relevan yang benar-benar ada. Jangan mengasumsikan file ada hanya karena tercantum dalam rancangan.
-4. Verifikasi branch dan root folder. Jangan mencari atau menulis di luar `CHAT GPT/`.
-5. Beri pengguna ringkasan singkat apakah akses berhasil, dokumen pengendali terbaca, dan apakah ada berkas penting yang belum tersedia.
+6. Dari indeks dan instruksi, temukan file aktif serta catatan relevan yang benar-benar ada. Jangan mengasumsikan file ada hanya karena tercantum dalam rancangan.
+7. Verifikasi branch dan root folder. Jangan mencari atau menulis di luar `CHAT GPT/`. Beri pengguna ringkasan singkat apakah akses berhasil, dokumen pengendali terbaca, dan apakah ada berkas penting yang belum tersedia.
 
 Jika integrasi GitHub tidak tersedia, repository tidak ditemukan, atau izin tidak cukup, jelaskan secara langsung. Jangan berpura-pura telah membaca, mencari, atau menyimpan apa pun. Lanjutkan percakapan menggunakan konteks yang benar-benar tersedia dan jelaskan bahwa sinkronisasi belum dapat dilakukan.
 
