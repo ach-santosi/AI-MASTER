@@ -5,7 +5,7 @@
 **Status:** Draft  
 **Mode:** Complete Documentation Mode  
 **Repository:** User-owned GitHub repository  
-**Last updated:** 
+**Last updated:** Template baseline — update on release
 
 ---
 
@@ -282,7 +282,7 @@ Suggested entry format:
 
 ```yaml
 - operation_id: "OP-YYYYMMDD-NNN"
-  created_at: "YYYY-MM-DDTHH:MM:SS+00:00"
+  created_at: "YYYY-MM-DDTHH:MM:SS+07:00"
   target_path: "ACTIVE/current-context.md"
   operation: "create | update | delete"
   status: "pending | submitted | verified | failed | conflict"
