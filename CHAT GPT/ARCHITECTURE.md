@@ -4,7 +4,7 @@
 **Status:** Draft — canonical design proposal  
 **Effective branch:** `main`  
 **Design mode:** Complete Documentation Mode  
-**Timezone convention:** ISO 8601 timestamps with explicit Asia/Jakarta offset; project default is `+07:00` unless a record states otherwise.
+**Timezone convention:** ISO 8601 timestamps with explicit UTC offset; project default is `+07:00` unless a record states otherwise.
 
 > **Repository boundary:** All AIMF files and folders live inside `CHAT GPT/`. Treat that folder as the framework root. Every path in this document is relative to `CHAT GPT/`; do not create or maintain AIMF artifacts at repository root or elsewhere.
 
@@ -292,7 +292,7 @@ Before a record is committed, validate its YAML front matter:
 2. Required common keys must be present exactly once; record-specific keys must match the applicable schema.
 3. `record_type`, `status`, and provenance values must use the permitted values defined in this document.
 4. IDs must match the record type and canonical path; referenced IDs and paths must resolve or be explicitly marked unavailable/pending.
-5. New `created_at` and `updated_at` values must use ISO 8601 with an explicit Asia/Jakarta offset. `updated_at` must not precede `created_at`.
+5. New `created_at` and `updated_at` values must use ISO 8601 with an explicit UTC offset. `updated_at` must not precede `created_at`.
 6. Use `Asia/Jakarta` and the corresponding explicit offset by default. Date-only values are permitted only for legacy records when the original time is unknown; do not fabricate a time to make old metadata appear more precise.
 7. Quote timestamps and strings containing YAML-sensitive punctuation. Use YAML lists for multiple references and `null` for an intentionally empty nullable field.
 8. After editing, parse/inspect the front matter and compare it with the schema before writing; after writing, read it back and repeat the validation.
@@ -513,7 +513,7 @@ Do not silently rewrite historical records to make them appear as though the new
 
 ### 7.3 Timestamp rules
 
-- Use ISO 8601 timestamps with an explicit Asia/Jakarta offset.
+- Use ISO 8601 timestamps with an explicit UTC offset.
 - Use `Asia/Jakarta` as the default timezone for this project unless the user specifies otherwise.
 - Use a date-only value for date fields that do not require a time.
 - Do not invent a precise time when it is unknown; use the date or mark the time unavailable.
