@@ -4,7 +4,7 @@
 **Status:** Draft — canonical design proposal  
 **Effective branch:** `main`  
 **Design mode:** Complete Documentation Mode  
-**Timezone convention:** ISO 8601 timestamps with explicit UTC offset; project default is `+00:00` unless a record states otherwise.
+**Timezone convention:** ISO 8601 timestamps with explicit Asia/Jakarta offset; project default is `+07:00` unless a record states otherwise.
 
 > **Repository boundary:** All AIMF files and folders live inside `CHAT GPT/`. Treat that folder as the framework root. Every path in this document is relative to `CHAT GPT/`; do not create or maintain AIMF artifacts at repository root or elsewhere.
 
@@ -224,9 +224,9 @@ record_type: topic
 id: TOP-example-topic
 title: Example topic
 status: active
-created_at: "2026-12-24T19:00:00+00:00"
-updated_at: "2026-12-24T19:00:00+00:00"
-timezone: "UTC"
+created_at: "2026-12-24T19:00:00+07:00"
+updated_at: "2026-12-24T19:00:00+07:00"
+timezone: "Asia/Jakarta"
 source:
   type: user_confirmed
   reference: "SES-20261224-001"
@@ -243,7 +243,7 @@ Required common fields:
 | `status` | Lifecycle state | Must use a permitted value for the record type |
 | `created_at` | Creation timestamp | ISO 8601 with explicit offset |
 | `updated_at` | Last substantive update | ISO 8601 with explicit offset |
-| `timezone` | IANA timezone | Use `UTC` for the project's default local time |
+| `timezone` | IANA timezone | Use `Asia/Jakarta` for the project's default local time |
 | `source` | Provenance | Identify the source type and supporting reference where available |
 
 ### 5.2 Provenance values
@@ -292,8 +292,8 @@ Before a record is committed, validate its YAML front matter:
 2. Required common keys must be present exactly once; record-specific keys must match the applicable schema.
 3. `record_type`, `status`, and provenance values must use the permitted values defined in this document.
 4. IDs must match the record type and canonical path; referenced IDs and paths must resolve or be explicitly marked unavailable/pending.
-5. New `created_at` and `updated_at` values must use ISO 8601 with an explicit UTC offset. `updated_at` must not precede `created_at`.
-6. Use `UTC` and the corresponding explicit offset by default. Date-only values are permitted only for legacy records when the original time is unknown; do not fabricate a time to make old metadata appear more precise.
+5. New `created_at` and `updated_at` values must use ISO 8601 with an explicit Asia/Jakarta offset. `updated_at` must not precede `created_at`.
+6. Use `Asia/Jakarta` and the corresponding explicit offset by default. Date-only values are permitted only for legacy records when the original time is unknown; do not fabricate a time to make old metadata appear more precise.
 7. Quote timestamps and strings containing YAML-sensitive punctuation. Use YAML lists for multiple references and `null` for an intentionally empty nullable field.
 8. After editing, parse/inspect the front matter and compare it with the schema before writing; after writing, read it back and repeat the validation.
 
@@ -305,9 +305,9 @@ record_type: topic
 id: TOP-example-topic
 title: "Example topic"
 status: active
-created_at: "2026-12-24T16:00:00+00:00"
-updated_at: "2026-12-24T16:00:00+00:00"
-timezone: "UTC"
+created_at: "2026-12-24T16:00:00+07:00"
+updated_at: "2026-12-24T16:00:00+07:00"
+timezone: "Asia/Jakarta"
 source:
   type: user_confirmed
   reference: "User-confirmed discussion"
@@ -330,9 +330,9 @@ record_type: session
 id: SES-YYYYMMDD-NNN
 title: Session title
 status: completed
-created_at: "YYYY-MM-DDTHH:MM:SS+00:00"
-updated_at: "YYYY-MM-DDTHH:MM:SS+00:00"
-timezone: "UTC"
+created_at: "YYYY-MM-DDTHH:MM:SS+07:00"
+updated_at: "YYYY-MM-DDTHH:MM:SS+07:00"
+timezone: "Asia/Jakarta"
 source:
   type: mixed
   reference: "Conversation context available during documentation"
@@ -513,8 +513,8 @@ Do not silently rewrite historical records to make them appear as though the new
 
 ### 7.3 Timestamp rules
 
-- Use ISO 8601 timestamps with an explicit UTC offset.
-- Use `UTC` as the default timezone for this project unless the user specifies otherwise.
+- Use ISO 8601 timestamps with an explicit Asia/Jakarta offset.
+- Use `Asia/Jakarta` as the default timezone for this project unless the user specifies otherwise.
 - Use a date-only value for date fields that do not require a time.
 - Do not invent a precise time when it is unknown; use the date or mark the time unavailable.
 - `created_at` is immutable; `updated_at` changes only after a substantive edit.
