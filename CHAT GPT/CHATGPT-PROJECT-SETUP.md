@@ -19,8 +19,7 @@ Panduan ini menjelaskan pemasangan satu kali agar penggunaan sehari-hari cukup m
 6. Pilih **Edit instruksi**.
 7. Buka file [CHATGPT-PROJECT-CONNECTOR-PROMPT.md](./CHATGPT-PROJECT-CONNECTOR-PROMPT.md).
 8. Salin seluruh isi prompt.
-9. Ganti `OWNER/REPOSITORY` dengan nama repository pribadi pengguna, misalnya `pemilik/nama-repository`. Jangan menempelkan token atau password ke prompt.
-10. Tempelkan prompt ke kolom instruksi proyek, lalu simpan.
+9. Tempelkan prompt ke kolom instruksi proyek, lalu simpan. Prompt akan mendeteksi repository AIMF dari repository GitHub yang telah terhubung. Jika ditemukan lebih dari satu kandidat, ChatGPT akan meminta pengguna memilih satu kali.
 
 ## Pemeriksaan pertama
 
